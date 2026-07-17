@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пристаниште Бродоград - Почетна</title>
+    
+    <!-- ДОДАДЕНИ: Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Икони (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Map библиотека (Leaflet) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!--  CSS стилови -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="sliki/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="sliki/favicon-16x16.png">
+</head>
+<body>
+    <!-- Header со навигација -->
+    <header class="bg-primary text-white">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-dark">
+                <!-- Лого -->
+                <a href="index.html" class="navbar-brand logo">
+                    <i class="fas fa-anchor"></i>
+                    Пристаниште Бродоград
+                </a>
+                
+                <!-- Мобилно мени копче -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <!-- Навигациски линкови -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link active">Почетна</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="about.html" class="nav-link">За нас</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="careers.php" class="nav-link">Кариери</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="signup.php" class="nav-link">Регистрација</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="login.php" class="nav-link">Најава</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="contact.html" class="nav-link">Контакт</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero секција -->
+    <section class="hero bg-dark text-white py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold">Добредојдовте во Пристаниште Бродоград</h1>
+                    <p class="lead">Модерно пристаниште со најсовремени услуги за управување со бродови, товар и логистика.</p>
+                    <a href="#services" class="btn btn-light btn-lg mt-3">Дознај повеќе</a>
+                </div>
+                <div class="col-lg-4">
+                    <!-- Може да додадете слика тука -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секција за услуги -->
+    <section id="services" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5">Нашите Услуги</h2>
+                <p class="lead text-muted">Пристаниште Бродоград нуди широк спектар на услуги</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Карта 1: Товарни услуги -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow">
+                        <img src="https://images.unsplash.com/photo-1561715276-a2d087060f1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" 
+                             class="card-img-top" alt="Товарни услуги">
+                        <div class="card-body">
+                            <h3 class="card-title">Товарни Услуги</h3>
+                            <p class="card-text">Ефикасно управување со товарот со најсовремени технологии.</p>
+                            <button class="btn btn-primary" onclick="showServiceDetails('cargo')">Дознај повеќе</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карта 2: Одржување -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow">
+                        <img src="sliki/odrzuvanje.jpg" class="card-img-top" alt="Одржување на бродови">
+                        <div class="card-body">
+                            <h3 class="card-title">Одржување на Бродови</h3>
+                            <p class="card-text">Комплетни услуги за одржување и поправка на бродови.</p>
+                            <button class="btn btn-primary" onclick="showServiceDetails('maintenance')">Дознај повеќе</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карта 3: Логистика -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow">
+                        <img src="sliki/logistika.jpeg" class="card-img-top" alt="Логистички услуги">
+                        <div class="card-body">
+                            <h3 class="card-title">Логистички Услуги</h3>
+                            <p class="card-text">Целосни логистички решенија за транспорт на товар.</p>
+                            <button class="btn btn-primary" onclick="showServiceDetails('logistics')">Дознај повеќе</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Детали за услугите (скриено по дифолт) -->
+    <section id="service-details" class="py-5 bg-light" style="display: none;">
+        <div class="container">
+            <!-- Детали за товарните услуги -->
+            <div id="cargo-details" class="service-detail" style="display: none;">
+                <div class="text-center mb-5">
+                    <h2 class="display-5">Товарни Услуги</h2>
+                    <p class="lead text-muted">Комплетни решенија за управување со товар</p>
+                </div>
+                
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card h-100 shadow">
+                            <img src="sliki/konteiner.jpg" class="card-img-top" alt="Контејнерски товар">
+                            <div class="card-body">
+                                <h3>Контејнерски Товар</h3>
+                                <p>Специјализирани услуги за управување со контејнерски товар.</p>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">Автоматско товарење/истоварување</li>
+                                    <li class="list-group-item">Складирање и дистрибуција</li>
+                                    <li class="list-group-item">Температурно контролиран товар</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card h-100 shadow">
+                            <img src="sliki/tovar.jpeg" class="card-img-top" alt="Насипен товар">
+                            <div class="card-body">
+                                <h3>Насипен Товар</h3>
+                                <p>Ефикасно управување со насипен товар.</p>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">Специјализирани силоси и складишта</li>
+                                    <li class="list-group-item">Автоматски системи за мерење</li>
+                                    <li class="list-group-item">Контрола на квалитет</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-5">
+                    <button class="btn btn-secondary btn-lg" onclick="hideServiceDetails()">Назад кон услугите</button>
+                </div>
+            </div>
+            
+            <!-- Детали за одржување -->
+            <div id="maintenance-details" class="service-detail" style="display: none;">
+                <!-- Слично за другите услуги -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Статистики -->
+    <section id="stats" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5">Статистики</h2>
+                <p class="lead text-muted">Пристаниште Бродоград во бројки</p>
+            </div>
+            
+            <div class="row text-center">
+                <div class="col-md-3 mb-4">
+                    <div class="card border-0 shadow">
+                        <div class="card-body">
+                            <h3 class="display-4 text-primary fw-bold" data-target="150">150+</h3>
+                            <p class="fs-5">Бродови месечно</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 mb-4">
+                    <div class="card border-0 shadow">
+                        <div class="card-body">
+                            <h3 class="display-4 text-success fw-bold" data-target="500">500+</h3>
+                            <p class="fs-5">Вработени</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 mb-4">
+                    <div class="card border-0 shadow">
+                        <div class="card-body">
+                            <h3 class="display-4 text-warning fw-bold">24/7</h3>
+                            <p class="fs-5">Работно време</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 mb-4">
+                    <div class="card border-0 shadow">
+                        <div class="card-body">
+                            <h3 class="display-4 text-info fw-bold" data-target="99.7">99.7%</h3>
+                            <p class="fs-5">Успешност на испораки</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Мапа секција -->
+    <section id="port-map" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5">Нашата Мрежа на Пристаништа</h2>
+                <p class="lead text-muted">Пристаниште Бродоград управува со 5 модерни пристаништа</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div id="map" style="height: 500px; border-radius: 10px;" class="shadow"></div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <h3 class="card-title">
+                                <i class="fas fa-map-marked-alt text-primary me-2"></i> 
+                                Наши Пристаништа
+                            </h3>
+                            
+                            <ul class="list-group list-group-flush mt-3">
+                                <li class="list-group-item">
+                                    <i class="fas fa-anchor text-primary me-2"></i>
+                                    <strong>Сплит</strong><br>
+                                    <small class="text-muted">Капацитет: 15 големи бродови</small>
+                                </li>
+                                <!-- Други пристаништа -->
+                            </ul>
+                            
+                            <div class="mt-4">
+                                <h5><i class="fas fa-chart-bar text-primary me-2"></i> Статистики</h5>
+                                <div class="row mt-3">
+                                    <div class="col-6">
+                                        <p class="mb-1"><strong>Вкупно капацитет:</strong></p>
+                                        <h4 class="text-primary">51 брод</h4>
+                                    </div>
+                                    <div class="col-6">
+                                        <p class="mb-1"><strong>Вкупна површина:</strong></p>
+                                        <h4 class="text-primary">850 ха</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4>Пристаниште Бродоград</h4>
+                    <p>Модерно пристаниште со најсовремени услуги.</p>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <h4>Брзи Линкови</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white text-decoration-none">Почетна</a></li>
+                        <li><a href="about.html" class="text-white text-decoration-none">За нас</a></li>
+                        <li><a href="careers.php" class="text-white text-decoration-none">Кариери</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <h4>Контакт Информации</h4>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Улица „Пристанишна" бр. 15, Скопје</li>
+                        <li><i class="fas fa-phone me-2"></i> +389 2 123 456</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@pristaniste.mk</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="bg-white">
+            
+            <div class="text-center pt-3">
+                <p>&copy; 2023 Пристаниште Бродоград. Сите права се задржани.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- ДОДАДЕНИ: Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Ваши JavaScript фајлови -->
+    <script src="script.js"></script>
+    
+    <!-- Вграден JavaScript -->
+    <script>
+        /**
+         * ФУНКЦИИ ЗА УПРАВУВАЊЕ СО УСЛУГИТЕ
+         */
+        
+        /**
+         * Прикажува детали за избраната услуга
+         * @param {string} serviceType - Тип на услуга ('cargo', 'maintenance', 'logistics')
+         */
+        function showServiceDetails(serviceType) {
+            // Сокриј ги сите детали
+            document.querySelectorAll('.service-detail').forEach(detail => {
+                detail.style.display = 'none';
+            });
+            
+            // Сокриј ја секцијата за услуги
+            document.getElementById('services').style.display = 'none';
+            
+            // Прикажи ја секцијата за детали
+            document.getElementById('service-details').style.display = 'block';
+            
+            // Прикажи ги деталите за избраната услуга
+            document.getElementById(serviceType + '-details').style.display = 'block';
+            
+            // Помини до секцијата за детали
+            document.getElementById('service-details').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        /**
+         * Враќање кон листата на услуги
+         */
+        function hideServiceDetails() {
+            // Сокриј ги деталите
+            document.getElementById('service-details').style.display = 'none';
+            
+            // Прикажи ја секцијата за услуги
+            document.getElementById('services').style.display = 'block';
+            
+            // Помини до секцијата за услуги
+            document.getElementById('services').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        /**
+         * АНИМИРАЊЕ НА СТАТИСТИКИТЕ
+         */
+        function animateStats() {
+            const counters = document.querySelectorAll('#stats [data-target]');
+            const speed = 200; // Брзина на анимација
+
+            counters.forEach(counter => {
+                const targetValue = parseInt(counter.getAttribute('data-target'));
+                const currentValue = parseInt(counter.innerText.replace(/[^0-9]/g, '')) || 0;
+                const increment = Math.ceil(targetValue / speed);
+                
+                let current = currentValue;
+                const updateCounter = () => {
+                    if (current < targetValue) {
+                        current += increment;
+                        counter.innerText = current + (counter.innerText.includes('+') ? '+' : '') + 
+                                            (counter.innerText.includes('%') ? '%' : '');
+                        setTimeout(updateCounter, 10);
+                    } else {
+                        counter.innerText = targetValue + (counter.innerText.includes('+') ? '+' : '') + 
+                                            (counter.innerText.includes('%') ? '%' : '');
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+
+        /**
+         * ИНИЦИЈАЛИЗАЦИЈА НА СТРАНИЦАТА
+         */
+        document.addEventListener('DOMContentLoaded', function() {
+            // Анимација на статистики кога стануваат видливи
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateStats();
+                        statsObserver.unobserve(entry.target);
+                    }
+                });
+            });
+            statsObserver.observe(document.getElementById('stats'));
+            
+            // Иницијализација на мапата
+            initializeMap();
+        });
+
+        /**
+         * ИНИЦИЈАЛИЗАЦИЈА НА МАПАТА
+         */
+        function initializeMap() {
+            // Дефинирање на локациите на пристаништата
+            const ports = {
+                "Сплит": {
+                    coords: [43.5081, 16.4402],
+                    color: "#3498db",
+                    capacity: 15,
+                    area: "250 ha",
+                    ships: 8
+                },
+                "Драч": {
+                    coords: [41.3167, 19.4500],
+                    color: "#2ecc71",
+                    capacity: 10,
+                    area: "180 ha",
+                    ships: 6
+                },
+                "Бари": {
+                    coords: [41.1253, 16.8660],
+                    color: "#e74c3c",
+                    capacity: 12,
+                    area: "200 ha",
+                    ships: 7
+                },
+                "Дубровник": {
+                    coords: [42.6403, 18.1083],
+                    color: "#f39c12",
+                    capacity: 8,
+                    area: "120 ha",
+                    ships: 4
+                },
+                "Крф": {
+                    coords: [39.6243, 19.9217],
+                    color: "#9b59b6",
+                    capacity: 6,
+                    area: "100 ha",
+                    ships: 3
+                }
+            };
+            
+            // Пресметка на центар за мапата
+            const centerLat = (43.5081 + 41.3167 + 41.1253 + 42.6403 + 39.6243) / 5;
+            const centerLng = (16.4402 + 19.4500 + 16.8660 + 18.1083 + 19.9217) / 5;
+            
+            // Креирање на мапата
+            const map = L.map('map').setView([centerLat, centerLng], 6);
+            
+            // Додавање на OpenStreetMap слоеви
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+            
+            // Додавање на маркери за секое пристаниште
+            Object.entries(ports).forEach(([name, data]) => {
+                const portIcon = L.divIcon({
+                    html: `
+                        <div class="port-marker" style="background:${data.color};">
+                            <div class="port-name">${name.charAt(0)}</div>
+                        </div>`,
+                    className: 'port-marker-container',
+                    iconSize: [40, 40]
+                });
+                
+                const marker = L.marker(data.coords, { icon: portIcon }).addTo(map);
+                
+                // Создавање на popup содржина
+                marker.bindPopup(`
+                    <div style="min-width: 200px;">
+                        <h4 style="color: ${data.color};">${name}</h4>
+                        <div style="margin: 10px 0;">
+                            <p><strong>Капацитет:</strong> ${data.capacity} бродови</p>
+                            <p><strong>Моментално:</strong> ${data.ships} бродови</p>
+                            <p><strong>Површина:</strong> ${data.area}</p>
+                        </div>
+                    </div>
+                `);
+                
+                // Цртање на областа на пристаништето
+                L.circle(data.coords, {
+                    color: data.color,
+                    fillColor: data.color,
+                    fillOpacity: 0.1,
+                    radius: 2000
+                }).addTo(map);
+            });
+            
+            // Додавање на zoom контрола
+            L.control.zoom({ position: 'topright' }).addTo(map);
+            
+            // Додавање на скала
+            L.control.scale({ imperial: false, metric: true }).addTo(map);
+        }
+
+        /**
+         * Функција за приказ на детали за пристаниште
+         * @param {string} portName - Име на пристаништето
+         */
+        function showPortDetails(portName) {
+            alert(`Детали за пристаништето "${portName}"`);
+        }
+    </script>
+</body>
+</html>
